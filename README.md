@@ -45,6 +45,7 @@ HOST=0.0.0.0 PORT=3001 npm run dev
 
 - `GET /api/products` → `Product[]`
 - `GET /api/products/:id` → `Product` or `404`
+- `GET /api/site-title` → `{ "title": "PolyShopping" }`
 
 ## Project layout
 

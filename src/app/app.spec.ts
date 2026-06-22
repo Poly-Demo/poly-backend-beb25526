@@ -44,6 +44,17 @@ describe('app', () => {
     expect(response.statusCode).toBe(404);
   });
 
+  it('GET /api/site-title returns the site title', async () => {
+    const response = await server.inject({
+      method: 'GET',
+      url: '/api/site-title',
+    });
+    expect(response.statusCode).toBe(200);
+    expect(response.headers['content-type']).toContain('application/json');
+    const body = JSON.parse(response.body);
+    expect(body).toEqual({ title: 'PolyShopping' });
+  });
+
   it('CORS headers are present', async () => {
     const response = await server.inject({
       method: 'OPTIONS',
